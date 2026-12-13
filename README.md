@@ -1,11 +1,22 @@
-<div align="center">
+# Cuidar Brasil – Consultoria em Riscos Psicossociais (NR-01)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Site institucional da Cuidar Brasil: consultoria para empresas em Gestão de Riscos Psicossociais conforme a NR-01, com o Método CUIDAR.
 
-  <h1>Built with AI Studio</h2>
+## Como abrir
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+É um site estático (HTML, CSS e JavaScript puro). Basta abrir o arquivo `index.html` no navegador, com duplo clique. Não precisa instalar nada.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Páginas
 
-</div>
+- `index.html` – Início
+- `sobre.html` – Sobre
+- `servicos.html` – Serviços
+- `metodo.html` – Método CUIDAR
+- `como-contratar.html` – Como contratar
+- `contato.html` – Contato
+
+## Pastas
+
+- `css/` – estilos
+- `js/` – scripts
+- `public/` – logo, ícone e capa do livro
