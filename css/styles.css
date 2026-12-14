@@ -1628,3 +1628,33 @@ h1, h2, h3, .hero-quote, .stat-mini-item strong, .stat-item-number { font-varian
   display: inline-block;
   transform: skewX(-12deg);
 }
+
+/* Logo 50% maior, cabeçalho e menu na mesma proporção */
+:root { --header-height: 184px; }
+.brand-logo, .brand-logo img, .brand-logo svg { height: 156px; }
+.nav-menu { gap: 2.1rem; }
+.nav-link { font-size: 1.2rem; }
+.header-container .btn-sm { font-size: 0.98rem; padding: 1rem 1.7rem; }
+.service-block, #etica, #livro { scroll-margin-top: 200px; }
+@media (max-width: 1280px) {
+  .nav-menu { gap: 1.4rem; }
+  .nav-link { font-size: 1.08rem; }
+}
+@media (max-width: 768px) {
+  :root { --header-height: 120px; }
+  .brand-logo, .brand-logo img { height: 99px; }
+}
+.site-header .container { max-width: 1400px; }
+.nav-menu { gap: 1.7rem; margin: 0 1.5rem; }
+.nav-link, .header-container .btn-sm { white-space: nowrap; }
+.nav-link { font-size: 1.12rem; }
+.header-container .btn-sm { font-size: 0.92rem; padding: 1rem 1.5rem; }
+@media (max-width: 1280px) {
+  .header-actions .btn { display: none; }
+  .nav-menu { gap: 1.3rem; margin-right: 0; }
+  .nav-link { font-size: 1.05rem; }
+}
+@media (max-width: 960px) {
+  .nav-menu { gap: 0.9rem; }
+  .nav-link { font-size: 0.95rem; }
+}
