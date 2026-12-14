@@ -1619,3 +1619,12 @@ h1, h2, h3, .hero-quote, .stat-mini-item strong, .stat-item-number { font-varian
   .hero-visual { padding: 0; }
   .hero-visual .hero-card-visual { position: relative; width: 100%; margin-top: -2.5rem; }
 }
+
+/* Destaques do título: mesma letra do restante, só inclinada, em dourado */
+.hero-text h1 .highlight-blue,
+.hero-text h1 .highlight-green {
+  color: var(--color-secondary);
+  font-style: normal;
+  display: inline-block;
+  transform: skewX(-12deg);
+}
