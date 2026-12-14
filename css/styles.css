@@ -4,71 +4,88 @@
    Sem frameworks externos - Vanilla CSS3 com Flexbox, Grid e Variáveis
    ========================================================================== */
 
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../public/fonts/Cinzel.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Paleta Primária - Azul Serenidade & Confiança (Inspirado no Logotipo) */
-  --color-primary: #044372;
-  --color-primary-dark: #022a49;
-  --color-primary-light: #0d639f;
-  --color-primary-hover: #06538c;
-  --color-primary-50: #f0f7fc;
-  --color-primary-100: #e0eff8;
-  --color-primary-200: #bae0f4;
+  /* Paleta extraída por amostragem de pixels da foto de referência (14/12/2026)
+     Fundo: azul-marinho quase preto, com luz suave no canto superior direito */
+  --photo-bg-light: #28313D;   /* canto superior direito da foto */
+  --photo-bg-mid: #18212E;
+  --photo-bg: #0C1520;         /* tom central do fundo */
+  --photo-bg-dark: #050C16;
+  --photo-bg-deep: #00060E;    /* parte inferior da foto */
+  --photo-leaf-navy: #1C2E42;  /* azul-marinho da folha do símbolo */
+  --photo-blue-gray: #7693B5;  /* azul acinzentado do braço do símbolo */
+  --photo-blue-gray-light: #90A7C1;
+  --photo-gold-light: #E6C97F; /* topo das letras */
+  --photo-sun: #DDBF78;        /* círculo dourado */
+  --photo-gold: #C5A361;       /* dourado do símbolo */
+  --photo-gold-mid: #A5854A;
+  --photo-gold-dark: #7A5E32;  /* base das letras */
 
-  /* Paleta Secundária - Verde Vida, Esperança & Renovação (Logotipo) */
-  --color-secondary: #489b38;
-  --color-secondary-dark: #327525;
-  --color-secondary-light: #5cb549;
-  --color-secondary-hover: #3f8830;
-  --color-secondary-50: #f2f9f0;
-  --color-secondary-100: #e2f4de;
-  --color-secondary-200: #c4e9bd;
+  /* Degradê das letras (mais claro no topo), idêntico às letras da foto */
+  --gold-text-gradient: linear-gradient(180deg, #E6C97F 0%, #E6C97F 26%, #C4A565 38%, #B89859 48%, #A5854A 58%, #90713E 68%, #816536 78%, #7A5E32 100%);
+  --gold-fill-gradient: linear-gradient(180deg, #E6C97F 0%, #C5A361 45%, #A5854A 75%, #7A5E32 100%);
 
-  /* Cores de Acento & Apoio Emocional */
-  --color-accent-amber: #d97706;
-  --color-accent-soft: #fef3c7;
-  --color-teal: #0d9488;
-  --color-teal-soft: #ccfbf1;
-  --color-rose: #e11d48;
-  --color-rose-soft: #ffe4e6;
+  --color-primary: #C5A361;
+  --color-primary-dark: #050C16;
+  --color-primary-light: #DDBF78;
+  --color-primary-hover: #E6C97F;
+  --color-primary-50: #121B27;
+  --color-primary-100: #1C2E42;
+  --color-primary-200: #28313D;
 
-  /* Tons Neutros e Superfícies */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-surface-subtle: #f8fafc;
-  
-  /* Tipografia & Contrastes (WCAG AAA) */
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-text-light: #64748b;
-  --color-text-white: #ffffff;
+  --color-secondary: #7693B5;
+  --color-secondary-dark: #90A7C1;
+  --color-secondary-light: #90A7C1;
+  --color-secondary-hover: #90A7C1;
+  --color-secondary-50: #121B27;
+  --color-secondary-100: #1C2E42;
+  --color-secondary-200: #28313D;
 
-  /* Bordas e Divisores */
-  --color-border: #e2e8f0;
-  --color-border-hover: #cbd5e1;
+  --color-accent-amber: #DDBF78;
+  --color-accent-soft: #1C2E42;
+  --color-teal: #7693B5;
+  --color-teal-soft: #1C2E42;
+  --color-rose: #E6C97F;
+  --color-rose-soft: #1C2E42;
 
-  /* Tipografia */
-  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-family-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --color-bg: #0C1520;
+  --color-surface: #121B27;
+  --color-surface-muted: #0A121C;
+  --color-surface-subtle: #0C1520;
 
-  /* Sombras Modernas e Suaves */
-  --shadow-sm: 0 1px 2px 0 rgba(4, 67, 114, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(4, 67, 114, 0.08), 0 2px 4px -2px rgba(4, 67, 114, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(4, 67, 114, 0.08), 0 4px 6px -4px rgba(4, 67, 114, 0.03);
-  --shadow-xl: 0 20px 25px -5px rgba(4, 67, 114, 0.1), 0 8px 10px -6px rgba(4, 67, 114, 0.04);
+  --color-text: #C5A361;
+  --color-text-muted: #C5A361;
+  --color-text-light: #A5854A;
+  --color-text-white: #E6C97F;
 
-  /* Raios de Borda */
+  --color-border: rgba(197, 163, 97, 0.22);
+  --color-border-hover: rgba(197, 163, 97, 0.5);
+
+  --font-family-base: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --font-family-heading: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 10px -1px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 30px -5px rgba(0, 0, 0, 0.55), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Transições Suaves */
   --transition-fast: 0.18s ease-in-out;
   --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Layout */
   --max-width: 1240px;
   --header-height: 96px;
 }
@@ -1280,3 +1297,130 @@ h1, h2, h3, h4, h5, h6 {
 .book-meta dt { color: var(--color-text-light); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .book-meta dd { margin: 0; font-weight: 600; color: var(--color-primary-dark); }
 @media (max-width: 640px) { .method-step { flex-direction: column; gap: 0.75rem; } .book-cover-img { width: 220px; } }
+
+
+/* ==========================================================================
+   Identidade visual da foto de referência (14/12/2026)
+   Fundo azul-marinho quase preto, dourado e azul acinzentado; fonte Cinzel;
+   degradê dourado (mais claro no topo) em todas as palavras.
+   ========================================================================== */
+html {
+  background: var(--photo-bg-deep);
+}
+body {
+  background-color: var(--photo-bg);
+  background-image:
+    radial-gradient(ellipse 120% 70% at 100% 0%, rgba(40, 49, 61, 0.95) 0%, rgba(24, 33, 46, 0.6) 35%, rgba(12, 21, 32, 0) 70%),
+    linear-gradient(180deg, #0C1520 0%, #0C1520 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 1400px, 100% 100%;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Degradê dourado em cada linha de cada palavra */
+.dgw { display: inline; }
+.dg {
+  background-image: var(--gold-text-gradient);
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: 0.03em; }
+strong, b { font-weight: 700; }
+::selection { background: rgba(197, 163, 97, 0.3); }
+
+/* Ícones em dourado e azul acinzentado */
+svg { color: var(--photo-gold) !important; }
+.card-icon svg, .trust-item svg { color: var(--photo-gold) !important; }
+
+/* Cabeçalho */
+.site-header { background-color: rgba(5, 12, 22, 0.88) !important; border-bottom: 1px solid var(--color-border); backdrop-filter: blur(8px); }
+.site-header.scrolled { background-color: rgba(0, 6, 14, 0.96) !important; }
+.nav-link.active::after { background: var(--gold-fill-gradient); }
+.nav-toggle span { background-color: var(--photo-gold); }
+@media (max-width: 768px) {
+  .nav-menu { background-color: #050C16 !important; border-bottom: 1px solid var(--color-border); }
+}
+
+/* Seções */
+.hero { background: transparent !important; }
+.section-bg-muted { background-color: rgba(0, 6, 14, 0.35); }
+.section-bg-gradient { background: linear-gradient(180deg, rgba(18, 27, 39, 0.6) 0%, rgba(0, 6, 14, 0) 100%); }
+.section-bg-primary, .stats-banner { background: linear-gradient(160deg, #28313D 0%, #0C1520 55%, #00060E 100%); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.site-footer { background-color: #00060E; border-top: 1px solid var(--color-border); }
+.footer-bottom { border-top-color: var(--color-border) !important; }
+.hero-card-visual::before { display: none; }
+[style*="linear-gradient(180deg, var(--color-primary-50) 0%, var(--color-bg) 100%)"] { background: transparent !important; }
+
+/* Cartões e superfícies: azul-marinho da folha do símbolo com borda dourada fina */
+.card, .method-card, .method-step, .pricing-card, .testimonial-card, .hero-card-visual,
+.accordion-item, .simulator-box, .modal-card {
+  background: linear-gradient(160deg, rgba(28, 46, 66, 0.55) 0%, rgba(12, 21, 32, 0.85) 100%) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-md);
+}
+.card:hover, .method-card:hover { border-color: var(--color-border-hover) !important; }
+[style*="background: var(--color-surface)"] {
+  background: linear-gradient(160deg, rgba(28, 46, 66, 0.55) 0%, rgba(12, 21, 32, 0.85) 100%) !important;
+}
+.card-icon, .card-icon.secondary, .card-icon.amber, .author-avatar,
+[style*="border-radius: var(--radius-md); background: var(--color-"] {
+  background: rgba(28, 46, 66, 0.8) !important;
+  border: 1px solid var(--color-border);
+}
+.method-letter, [style*="linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%)"] {
+  background: radial-gradient(circle at 50% 30%, #1C2E42 0%, #0C1520 100%) !important;
+  border: 1.5px solid var(--photo-gold);
+  box-shadow: 0 0 0 4px rgba(197, 163, 97, 0.08);
+}
+.service-benefit, .method-cycle, .footer-helpline {
+  background: rgba(28, 46, 66, 0.45) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Selos */
+.badge, .badge-primary, .badge-secondary, .badge-amber {
+  background: rgba(28, 46, 66, 0.7) !important;
+  border: 1px solid var(--color-border);
+}
+
+/* Botões: azul-marinho com contorno dourado e letras em degradê */
+.btn { border: 1px solid var(--photo-gold) !important; letter-spacing: 0.06em; font-weight: 600; }
+.btn-primary, .btn-secondary, .btn-white {
+  background: linear-gradient(180deg, #1C2E42 0%, #0C1520 100%) !important;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(230, 201, 127, 0.25);
+}
+.btn-primary:hover, .btn-secondary:hover, .btn-white:hover,
+.btn-outline:hover, .btn-outline-white:hover {
+  background: linear-gradient(180deg, #28313D 0%, #121B27 100%) !important;
+  border-color: var(--photo-gold-light) !important;
+}
+.btn-outline, .btn-outline-white { background: transparent !important; }
+
+/* Formulários */
+.form-control, input, select, textarea {
+  background-color: #0A121C !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--photo-gold-light) !important;
+  font-family: var(--font-family-base);
+}
+.form-control:focus, input:focus, select:focus, textarea:focus {
+  border-color: var(--photo-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 163, 97, 0.18) !important;
+  outline: none;
+}
+::placeholder { color: rgba(197, 163, 97, 0.55) !important; }
+select option { background: #0C1520; color: #E6C97F; }
+input[type="checkbox"] { accent-color: var(--photo-gold) !important; }
+
+/* Livro e imagens */
+.book-cover-img { box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--color-border); }
+.modal-overlay { background-color: rgba(0, 6, 14, 0.8); }
+.modal-close { background: rgba(28, 46, 66, 0.8) !important; }
+hr { border-color: var(--color-border); }
