@@ -1658,3 +1658,10 @@ h1, h2, h3, .hero-quote, .stat-mini-item strong, .stat-item-number { font-varian
   .nav-menu { gap: 0.9rem; }
   .nav-link { font-size: 0.95rem; }
 }
+
+/* Livro: venda na Amazon */
+.book-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.25rem; margin-top: 1.75rem; }
+.book-buy-note { font-size: 0.92rem; color: var(--color-text-muted); }
+.book-showcase:has(.book-buy-link) { flex-direction: column; align-items: center; gap: 2rem; }
+.book-buy-link { font-weight: 600; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-secondary); padding-bottom: 0.2rem; }
+.book-buy-link:hover { color: var(--color-secondary); }
